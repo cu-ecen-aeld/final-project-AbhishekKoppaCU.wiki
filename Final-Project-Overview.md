@@ -58,3 +58,5 @@ There are currently **no shared materials** planned for this project.
 | **Nalin Saxena**   | - **Raspberry Pi Bring-up** using Buildroot<br>- Writing **I2C driver** for VNCL4040<br>- **Interfacing a motor** (e.g., servo)<br>- Full system **testing & integration**      |
 
 
+
+

@@ -1,6 +1,6 @@
-## Project Goals and Motivation:
+## Project Goals and Motivation
 ### Title
-Embedded Linux-Based Network Driver for Peer-to-Peer Communication
+*Embedded Linux-Based Network Driver for Peer-to-Peer Communication*
 ### Project Design Diagram:
 ![block_diagram_PDR](https://github.com/user-attachments/assets/33f345e4-46b3-42fc-8755-33460823dbd3)
 * Learn how to implement a Network Driver
@@ -9,13 +9,13 @@ Embedded Linux-Based Network Driver for Peer-to-Peer Communication
 * Understand the working of Cryptographic elements
 * Interfacing of simple actuatorsa
 
-## 🛠️ Build System  
-**Buildroot**
+## 🛠 Build System  
+Buildroot
 
 ---
 
 ## 💻 Hardware Platform  
-**Raspberry Pi 4B**
+Raspberry Pi 4B
 
 ---
 
@@ -34,31 +34,31 @@ However, two fallback options have been outlined for the project. One of them in
 ---
 
 ## ✨ New Content  
-1. Developing a custom **network driver/interface** from scratch  
+1. Developing a custom network driver/interface from scratch  
 2. Raspberry Pi programming and Buildroot environment setup  
-3. Integration of an **I2C-based sensor** with the Raspberry Pi  
-4. **Cryptography** (basic encryption and decryption mechanisms for exchanged messages) — *Bonus Objective*  
-5. **MQTT implementation** — *Bonus Objective*
+3. Integration of an I2C-based sensor with the Raspberry Pi  
+4. Cryptography (basic encryption and decryption mechanisms for exchanged messages) — Bonus Objective  
+5. MQTT implementation — Bonus Objective
 
 ---
 
 ## 📂 Shared Material  
-There are currently **no shared materials** planned for this project.
+There are currently no shared materials planned for this project.
 
 ---
 
-## 🗂️ Source Organization  
-(To be detailed as development progresses)
-
+## 🗂 Source Organization  
+- Code for Sensor and motor driver will be hosted on https://github.com/cu-ecen-aeld/final-project-nasa7792
+- Code for network driver will be hosted on https://github.com/cu-ecen-aeld/final-project-AbhishekKoppaCU
 ---
 
 ## 👥 Team Overview  
 
-| **Team Member**    | **Responsibilities**                                                                                                                                             |
+| Team Member    | Responsibilities                                                                                                                                             |
 |--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Abhishek Koppa** | - Development and testing of the **Network Driver**<br>- Ensuring communication between the **Network Driver and I2C Driver**<br>- Implementing **Cryptography** *(Bonus)* |
-| **Nalin Saxena**   | - **Raspberry Pi Bring-up** using Buildroot<br>- Writing **I2C driver** for VNCL4040<br>- **Interfacing a motor** (e.g., servo)<br>- Full system **testing & integration**      |
+| Abhishek Koppa | - Development and testing of the Network Driver<br>- Ensuring communication between the **Network Driver and I2C Driver<br>- Implementing **Cryptography (Bonus) |
+| Nalin Saxena   | - Raspberry Pi Bring-up using Buildroot<br>- Writing I2C driver for VNCL4040<br>- Interfacing a motor (e.g., servo)<br>- Full system testing & integration      |
 
 
-
-
+## Schedule and issues
+A schedule for the project is linked here https://github.com/users/nasa7792/projects/2/views/1

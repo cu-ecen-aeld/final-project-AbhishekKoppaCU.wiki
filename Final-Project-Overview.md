@@ -1,3 +1,12 @@
+## Project Goals and Motivation
+### Project Design Diagram:
+![block_diagram_PDR](https://github.com/user-attachments/assets/33f345e4-46b3-42fc-8755-33460823dbd3)
+* Learn how to implement a Network Driver
+* Interfacing of sensor over I2C on a Linux Environment
+* Integrating the communication between a Kernel Module (Network Driver) and an user space I2C driver
+* Understand the working of Cryptographic elements
+* Interfacing of simple actuatorsa
+
 ## 🛠️ Build System  
 **Buildroot**
 
@@ -48,11 +57,4 @@ There are currently **no shared materials** planned for this project.
 | **Abhishek Koppa** | - Development and testing of the **Network Driver**<br>- Ensuring communication between the **Network Driver and I2C Driver**<br>- Implementing **Cryptography** *(Bonus)* |
 | **Nalin Saxena**   | - **Raspberry Pi Bring-up** using Buildroot<br>- Writing **I2C driver** for VNCL4040<br>- **Interfacing a motor** (e.g., servo)<br>- Full system **testing & integration**      |
 
-## Project Goals and Motivation
-### Project Design Diagram:
-![block_diagram_PDR](https://github.com/user-attachments/assets/33f345e4-46b3-42fc-8755-33460823dbd3)
-* Learn how to implement a Network Driver
-* Interfacing of sensor over I2C on a Linux Environment
-* Integrating the communication between a Kernel Module (Network Driver) and an user space I2C driver
-* Understand the working of Cryptographic elements
-* Interfacing of simple actuators
+

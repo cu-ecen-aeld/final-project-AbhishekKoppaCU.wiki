@@ -1,4 +1,4 @@
-### Understanding Network Drivers
+# Understanding Network Drivers
 ## What is a Network Driver?
 A Network Driver is a software component, typically part of the Linux Kernel, that enables communication between the operating system and a Network Interface Card (NIC).
 
@@ -36,7 +36,7 @@ A Network Driver is a software component, typically part of the Linux Kernel, th
 | User Space App |
 +--------------+
 
-### Character Driver vs Network Driver
+# Character Driver vs Network Driver
 <html>
 <body>
 <!--StartFragment-->
@@ -53,7 +53,7 @@ APIs | read(), write(), ioctl() | net_device_ops, netif_rx(), ndo_start_xmit()
 </body>
 </html>
 
-### My Project: Simple Network Driver Using Character Driver Simulation
+# My Project: Simple Network Driver Using Character Driver Simulation
 ## Motivation:
 * Understand how to build a Kernel Module from scratch.
 
@@ -73,18 +73,18 @@ APIs | read(), write(), ioctl() | net_device_ops, netif_rx(), ndo_start_xmit()
 Problem: I had no real NIC attached.
 Solution: I simulated NIC behavior using a Character Device Driver alongside the Network Driver.
 
-# Project Block Diagram:
+### Project Block Diagram:
 User Space (Sender Socket)  -> ioctl() -> Character Driver -> Network Driver (TX)
 User Space (Receiver Socket) <- read()  <- Character Driver <- Network Driver (RX)
 
-# Transmission:
+### Transmission:
 * User space sends data via ioctl() to Character Driver.
 
 * Character Driver hands it over to Network Driver.
 
 * Network Driver constructs full UDP/IP packet and queues it for transmission.
 
-# Reception
+### Reception
 * Receiver socket on another RPi fetches the packet.
 
 * Receiver socket writes received data to Character Driver.
@@ -95,7 +95,7 @@ User Space (Receiver Socket) <- read()  <- Character Driver <- Network Driver (R
 
 * Data is available to other components (e.g., actuator driver via /tmp/proxpipe).
 
-# Detailed Steps
+### Detailed Steps
 1. Transmitting a Packet (Simulated TX):
 * Data from user space arrives via ioctl().
 
@@ -120,7 +120,7 @@ User Space (Receiver Socket) <- read()  <- Character Driver <- Network Driver (R
 
 * netif_rx() is used to push the packet into the Linux network stack.
 
-# Challenges Faced and Solutions:
+### Challenges Faced and Solutions:
 1. Communication Between Two Devices
 
 * Problem: Establishing a UDP link between two RPis (or RPi + VM).
@@ -152,7 +152,7 @@ Solution:
 * Used ntohs(), ntohl() while parsing headers.
 
 
-### Final Achievements
+# Final Achievements
 * Built a custom simulated network driver.
 
 * Understood IP/UDP packetization in kernel.
@@ -165,7 +165,7 @@ Solution:
 
 * Set up actuator control based on real-time sensor data transmission.
 
-### Additional Improvements (Future Scope)
+# Additional Improvements (Future Scope)
 * Implement real checksum computation for IP and UDP headers.
 
 * Use Netfilter hooks to inspect live traffic.
@@ -174,7 +174,7 @@ Solution:
 
 * Build an interrupt-simulated mechanism instead of polling the char driver.
 
-### Useful References
+# Useful References
 Linux Device Drivers, 3rd Edition - Network Drivers
 Linux Kernel Documentation - sk_buff
 Computer Networking, A top-down Approach - Kurose | Ross

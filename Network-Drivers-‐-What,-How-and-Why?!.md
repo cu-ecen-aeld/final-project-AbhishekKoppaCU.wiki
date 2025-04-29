@@ -2,11 +2,11 @@
 ## What is a Network Driver?
 A Network Driver is a software component, typically part of the Linux Kernel, that enables communication between the operating system and a Network Interface Card (NIC).
 
-* Layer: Network drivers operate at Layer 2 (Data Link Layer) of the OSI networking model.
-* Kernel Space: These drivers reside in kernel space and interact directly with hardware.  
-* Interaction with NIC: They receive raw packets from NIC hardware, either through interrupts (NIC signals the CPU when data is ready) or via polling (driver periodically checks NIC for data).
-* Packet Handling: Upon receiving data, the driver creates a sk_buff (socket buffer or skb), fills in relevant fields (e.g., packet length, protocol type, device pointers), and sends the packet up to the Linux network stack using netif_rx().
-* User-Space Visibility: Once processed by the network stack, the packet becomes available to user-space applications through sockets APIs like recvfrom().
+* **Layer:** Network drivers operate at Layer 2 (Data Link Layer) of the OSI networking model.
+* **Kernel Space:** These drivers reside in kernel space and interact directly with hardware.  
+* **Interaction with NIC:** They receive raw packets from NIC hardware, either through interrupts (NIC signals the CPU when data is ready) or via polling (driver periodically checks NIC for data).
+* **Packet Handling:** Upon receiving data, the driver creates a sk_buff (socket buffer or skb), fills in relevant fields (e.g., packet length, protocol type, device pointers), and sends the packet up to the Linux network stack using netif_rx().
+* **User-Space Visibility:** Once processed by the network stack, the packet becomes available to user-space applications through sockets APIs like recvfrom().
 
 ## Packet Reception - Block Diagram
 
@@ -67,7 +67,7 @@ User Space (Receiver Socket) <- read()  <- Character Driver <- Network Driver (R
 * Data is available to other components (e.g., actuator driver via /tmp/proxpipe).
 
 ### Detailed Steps
-1. Transmitting a Packet (Simulated TX):
+**1. Transmitting a Packet (Simulated TX):**
 * Data from user space arrives via ioctl().
 * The Character Driver passes it to a helper function.
 * This function constructs an Ethernet frame with IP and UDP headers:
@@ -76,32 +76,32 @@ User Space (Receiver Socket) <- read()  <- Character Driver <- Network Driver (R
 * Packet is placed into an sk_buff (socket buffer).
 * pinet_tx() queues the skb for transmission.
 
-2. Receiving a Packet (Simulated RX)
+**2. Receiving a Packet (Simulated RX)**
 * Data from network arrives at the receiver socket.
 * Receiver app writes the data to the Character Driver.
 * Character Driver calls the Network Driver's receive function.
 * netif_rx() is used to push the packet into the Linux network stack.
 
 ### Challenges Faced and Solutions:
-1. Communication Between Two Devices
+**1. Communication Between Two Devices**
 * Problem: Establishing a UDP link between two RPis (or RPi + VM).
 * Learning: Devices must be on the same IP subnet, and in bridged or local networking mode.
 * Extra: VM networking needed to be configured to "Bridged Adapter".
 
-2. No NIC Present
+**2. No NIC Present**
 * Solution: Used a Character Driver to simulate NIC behavior.
 
-3. Kernel/User Space Communication
+**3. Kernel/User Space Communication**
 * Problem: Efficiently moving data between user space and kernel.
 * Solution: Used IOCTL for sending data and read() for receiving.
 
-4. Packet Construction
+**4. Packet Construction**
 Problem: Proper layout of IP and UDP headers.
 Solution:
 * Careful memory layout: [payload start] -> [IP Header] [UDP Header] [Actual Data]
 * Used kernel structs (struct iphdr, struct udphdr).
 
-5. Byte Ordering Issues
+**5. Byte Ordering Issues**
 Problem: Different endianess between Host CPU and Network.
 Solution:
 * Used htons(), htonl() while writing headers.

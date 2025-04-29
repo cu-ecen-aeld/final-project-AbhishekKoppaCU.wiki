@@ -46,6 +46,10 @@ A Network Driver is a software component, typically part of the Linux Kernel, th
 | Interaction  | `read()`, `write()`                               | `netif_rx()`, `ndo_start_xmit()`                |
 | APIs         | `ioctl()`                                         | `net_device_ops`, `netif_rx()`                  |
 
+Although character drivers and network drivers operate in different domains (simple data vs packets), both follow a similar kernel development pattern. In both drivers, a private structure (priv) is used extensively to hold driver-specific state and configuration. In character drivers, this private structure is often attached using the file->private_data field, while in network drivers, it is accessed via the netdev_priv(struct net_device *dev) function. This "priv" structure is fundamental because it cleanly separates the generic kernel interfaces (file_operations or net_device_ops) from the driver's internal logic. In both types of drivers, this design enables modular, clean, and maintainable code. Whether handling bytes or complex network packets, the driver code always refers back to this private structure to maintain context, manage state, and perform specific operations tied to the instance of the device.
+
+
+
 
 # My Project: Simple Network Driver Using Character Driver Simulation
 ## Motivation:

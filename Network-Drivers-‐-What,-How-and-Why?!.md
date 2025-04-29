@@ -10,14 +10,7 @@ A Network Driver is a software component, typically part of the Linux Kernel, th
 
 ## Packet Reception - Block Diagram
 
-- **NIC**
-  - Receives raw packet from physical layer
-  - Triggers **Interrupt** or **Polling**
-    - Calls **Network Driver (creates skb)**
-      - Calls `netif_rx()`
-        - Hands over to **Linux Network Stack**
-          - Available to **Socket API** (e.g., `recvfrom()`)
-            - Received by **User Space Application**
+![image](https://github.com/user-attachments/assets/ecddce96-9080-4e17-a112-42c956cea75c)
 
 
 

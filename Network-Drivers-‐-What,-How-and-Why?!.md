@@ -8,29 +8,17 @@ A Network Driver is a software component, typically part of the Linux Kernel, th
 * Packet Handling: Upon receiving data, the driver creates a sk_buff (socket buffer or skb), fills in relevant fields (e.g., packet length, protocol type, device pointers), and sends the packet up to the Linux network stack using netif_rx().
 * User-Space Visibility: Once processed by the network stack, the packet becomes available to user-space applications through sockets APIs like recvfrom().
 
-## Packet Reception Block diagram:
-+--------------+
-|    NIC       |
-+--------------+
-      |
-(Interrupt or Polling)
-      |
-+--------------+
-| Network Driver |
-|  (Creates skb) |
-+--------------+
-      |
-(netif_rx())
-      |
-+--------------+
-| Linux Network Stack |
-+--------------+
-      |
-(Socket API e.g. recvfrom())
-      |
-+--------------+
-| User Space App |
-+--------------+
+## Packet Reception - Block Diagram
+
+```mermaid
+flowchart TD
+    A[NIC] --> B(Interrupt or Polling)
+    B --> C[Network Driver (Creates skb)]
+    C --> D[netif_rx()]
+    D --> E[Linux Network Stack]
+    E --> F[Socket API (e.g., recvfrom())]
+    F --> G[User Space Application]
+
 
 # Character Driver vs Network Driver
 | Feature      | Character Driver                                  | Network Driver                                  |

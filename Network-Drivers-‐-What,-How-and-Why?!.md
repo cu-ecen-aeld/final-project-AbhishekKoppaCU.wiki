@@ -68,24 +68,26 @@ Although character drivers and network drivers operate in different domains (sim
 * User Space <-> Kernel Space Communication
 
 ## Project Design Overview
-Problem: I had no real NIC attached.
+Problem: I had no real NIC attached.  
+
 Solution: I simulated NIC behavior using a Character Device Driver alongside the Network Driver.
 
 ### Project Block Diagram:
-User Space (Sender Socket)  -> ioctl() -> Character Driver -> Network Driver (TX)
+User Space (Sender Socket)  -> ioctl() -> Character Driver -> Network Driver (TX)  
+
 User Space (Receiver Socket) <- read()  <- Character Driver <- Network Driver (RX)
 
 ### Transmission:
-* User space sends data via ioctl() to Character Driver.
+* User space sends data via ioctl() to Character Driver.  
 
-* Character Driver hands it over to Network Driver.
+* Character Driver hands it over to Network Driver.  
 
-* Network Driver constructs full UDP/IP packet and queues it for transmission.
+* Network Driver constructs full UDP/IP packet and queues it for transmission.  
 
 ### Reception
-* Receiver socket on another RPi fetches the packet.
+* Receiver socket on another RPi fetches the packet.  
 
-* Receiver socket writes received data to Character Driver.
+* Receiver socket writes received data to Character Driver.  
 
 * Character Driver forwards it to Network Driver's RX path.
 

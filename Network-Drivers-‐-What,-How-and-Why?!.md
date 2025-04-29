@@ -141,10 +141,12 @@ Solution:
 * Replace character driver simulation with virtual NIC devices (e.g., TUN/TAP).
 * Build an interrupt-simulated mechanism instead of polling the char driver.
 
-# Useful References
-Linux Device Drivers, 3rd Edition - Network Drivers
-Linux Kernel Documentation - sk_buff
-Computer Networking, A top-down Approach - Kurose | Ross
+## References
+
+- Jonathan Corbet, Alessandro Rubini, and Greg Kroah-Hartman, *Linux Device Drivers, 3rd Edition*, O'Reilly Media, 2005. [ISBN 978-0-596-00590-0].
+- Linux Kernel Documentation - [`sk_buff` struct documentation](https://www.kernel.org/doc/html/latest/networking/index.html).
+- James F. Kurose and Keith W. Ross, *Computer Networking: A Top-Down Approach*, 7th Edition, Pearson, 2016. [ISBN 978-0-13-359414-0].
+
 
 
 

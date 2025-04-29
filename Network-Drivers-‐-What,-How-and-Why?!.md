@@ -44,8 +44,7 @@ Problem: I had no real NIC attached.
 Solution: I simulated NIC behavior using a Character Device Driver alongside the Network Driver.
 
 ### Project Block Diagram:
-User Space (Sender Socket)  -> ioctl() -> Character Driver -> Network Driver (TX)  
-User Space (Receiver Socket) <- read()  <- Character Driver <- Network Driver (RX)
+![image](https://github.com/user-attachments/assets/ec794479-6f90-499c-b39c-387495752934)
 
 ### Transmission:
 * User space sends data via ioctl() to Character Driver.  

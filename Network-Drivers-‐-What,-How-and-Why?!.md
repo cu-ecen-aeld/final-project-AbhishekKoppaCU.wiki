@@ -10,14 +10,15 @@ A Network Driver is a software component, typically part of the Linux Kernel, th
 
 ## Packet Reception - Block Diagram
 
-```mermaid
-flowchart TD
-    A[NIC] --> B(Interrupt or Polling)
-    B --> C[Network Driver (Creates skb)]
-    C --> D[netif_rx()]
-    D --> E[Linux Network Stack]
-    E --> F[Socket API (e.g., recvfrom())]
-    F --> G[User Space Application]
+- **NIC**
+  - Receives raw packet from physical layer
+  - Triggers **Interrupt** or **Polling**
+    - Calls **Network Driver (creates skb)**
+      - Calls `netif_rx()`
+        - Hands over to **Linux Network Stack**
+          - Available to **Socket API** (e.g., `recvfrom()`)
+            - Received by **User Space Application**
+
 
 
 # Character Driver vs Network Driver
@@ -91,9 +92,7 @@ User Space (Receiver Socket) <- read()  <- Character Driver <- Network Driver (R
 * Solution: Used a Character Driver to simulate NIC behavior.
 
 3. Kernel/User Space Communication
-
 * Problem: Efficiently moving data between user space and kernel.
-
 * Solution: Used IOCTL for sending data and read() for receiving.
 
 4. Packet Construction

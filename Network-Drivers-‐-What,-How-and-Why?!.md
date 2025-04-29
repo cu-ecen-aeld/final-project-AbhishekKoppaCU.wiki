@@ -100,6 +100,33 @@ Solution:
 * Used htons(), htonl() while writing headers.
 * Used ntohs(), ntohl() while parsing headers.
 
+### Testing and Debugging Strategies
+**1. Initial Loopback Mechanism**
+* To understand the internal working of a network driver before actual communication was established, I initially created a loopback mechanism.  
+* In this setup, the TX (Transmit) function directly triggered the RX (Receive) function inside the driver.  
+* This mimicked the behavior of a NIC: a packet was "transmitted" and immediately "received".  
+* This allowed me to verify that packet construction, sk_buff management, and reception processing inside the network driver were working correctly without requiring a second device.  
+
+**2. Kernel Debugging Tools**
+* dmesg: Used extensively to monitor kernel logs. Important for seeing debug prints (printk()) from both character and network drivers.  
+* tcpdump: Used on network interfaces (e.g., pinet0) to capture and verify outgoing and incoming packets at the Ethernet/IP/UDP layers.  
+* Wireshark: Captured live traffic to visually inspect headers and payload. Very helpful in verifying if IP addresses, ports, and checksums were set correctly.  
+* strace: Helped in diagnosing issues between user-space applications and character devices by tracing system calls.  
+
+**3. User Space Debugging**
+* Monitored ioctl() and read() operations to ensure proper handoff between user space and kernel space.
+* Developed small test scripts to send and receive packets automatically in a loop.
+
+**4. Common Problems Encountered and Debugging Approach**
+* Incorrect Packet Format: Used Wireshark to verify headers and identified byte alignment issues.
+* Incorrect Byte Order: Added debug logs to print raw packet fields after using htons/ntohs/htonl/ntohl conversions.
+* Interface Binding Issues: Used ip addr and ifconfig to verify that the pinet0 interface was correctly up and assigned IPs.
+
+**5. Best Practices Learned**
+* Always validate packet headers before sending them into the network stack.
+* Use logging at every critical stage: after ioctl(), before skb allocation, after packet build, before netif_rx().
+* Testing loopback first saves hours of debugging real network communication issues.
+
 # Final Achievements
 * Built a custom simulated network driver.
 * Understood IP/UDP packetization in kernel.

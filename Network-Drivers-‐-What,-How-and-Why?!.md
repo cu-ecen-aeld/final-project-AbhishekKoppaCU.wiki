@@ -37,21 +37,15 @@ A Network Driver is a software component, typically part of the Linux Kernel, th
 +--------------+
 
 # Character Driver vs Network Driver
-<html>
-<body>
-<!--StartFragment-->
-Feature | Character Driver | Network Driver
--- | -- | --
-Purpose | Simple byte-stream I/O (read, write, ioctl) | Handling packets over a network interface
-Example | Serial ports, sensors | Ethernet driver, Wi-Fi driver
-Interface | File abstraction (/dev/char_device) | Network device abstraction (struct net_device)
-Packet Concept | No concept of "packets", just raw data | Packets (sk_buffs) are fundamental
-Interaction | Read/write syscalls | Send/receive network packets
-APIs | read(), write(), ioctl() | net_device_ops, netif_rx(), ndo_start_xmit()
+| Feature      | Character Driver                                  | Network Driver                                  |
+|-------------|---------------------------------------------------|-------------------------------------------------|
+| Purpose      | Simple byte-stream I/O (read, write, ioctl)       | Handling packets over a network interface       |
+| Example      | Serial ports, sensors                             | Ethernet driver, Wi-Fi driver                   |
+| Interface    | File abstraction (`/dev/char_device`)             | Network device abstraction (`struct net_device`)|
+| Packet Concept | No concept of "packets", just raw data         | Packets (`sk_buffs`) are fundamental            |
+| Interaction  | `read()`, `write()`                               | `netif_rx()`, `ndo_start_xmit()`                |
+| APIs         | `ioctl()`                                         | `net_device_ops`, `netif_rx()`                  |
 
-<!--EndFragment-->
-</body>
-</html>
 
 # My Project: Simple Network Driver Using Character Driver Simulation
 ## Motivation:

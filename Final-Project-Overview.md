@@ -37,8 +37,8 @@ However, two fallback options have been outlined for the project. One of them in
 1. Developing a custom network driver/interface from scratch  
 2. Raspberry Pi programming and Buildroot environment setup  
 3. Integration of an I2C-based sensor with the Raspberry Pi  
-4. Cryptography (basic encryption and decryption mechanisms for exchanged messages) — Bonus Objective  
-5. MQTT implementation — Bonus Objective
+4. Running a NodeJS server using buildroot
+5. React based UI
 
 ---
 
@@ -62,3 +62,7 @@ There are currently no shared materials planned for this project.
 
 ## Schedule and issues
 A schedule for the project is linked here https://github.com/users/nasa7792/projects/2/views/1
+
+### Student Video Demos
+Abhishek Koppa - https://github.com/cu-ecen-aeld/final-project-AbhishekKoppaCU/wiki/Abhishek-Koppa's-Final-Project-Video
+Nalin Saxena - https://github.com/cu-ecen-aeld/final-project-nasa7792/wiki/Nalin's-Final-Project-Video

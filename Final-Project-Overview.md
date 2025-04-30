@@ -64,5 +64,5 @@ There are currently no shared materials planned for this project.
 A schedule for the project is linked here https://github.com/users/nasa7792/projects/2/views/1
 
 ### Student Video Demos
-Abhishek Koppa - https://github.com/cu-ecen-aeld/final-project-AbhishekKoppaCU/wiki/Abhishek-Koppa's-Final-Project-Video
+Abhishek Koppa - https://github.com/cu-ecen-aeld/final-project-AbhishekKoppaCU/wiki/Abhishek-Koppa's-Final-Project-Video  
 Nalin Saxena - https://github.com/cu-ecen-aeld/final-project-nasa7792/wiki/Nalin's-Final-Project-Video
